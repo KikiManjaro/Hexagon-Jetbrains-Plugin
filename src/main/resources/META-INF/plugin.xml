@@ -11,6 +11,15 @@
         <projectService serviceImplementation="com.github.kikimanjaro.hexagonjetbrainsplugin.services.MyProjectService"/>
     </extensions>
 
+    <actions>
+        <action id="HexagonJetBrainsPlugin.ExportHexGrid"
+                class="com.github.kikimanjaro.hexagonjetbrainsplugin.actions.ExportHexGridAction"
+                text="Export Hexagonal Grid..."
+                description="Generate a hexagonal grid and copy it as GeoJSON or WKT">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+
     <applicationListeners>
         <listener class="com.github.kikimanjaro.hexagonjetbrainsplugin.listeners.MyProjectManagerListener"
                   topic="com.intellij.openapi.project.ProjectManagerListener"/>

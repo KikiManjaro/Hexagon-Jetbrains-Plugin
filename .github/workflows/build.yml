@@ -113,7 +113,9 @@ jobs:
           path: ${{ github.workspace }}/build/reports/pluginVerifier
 
       # Run Qodana inspections
+      # Non blocking: the pinned 2022.2 linter build has expired and exits with code 7.
       - name: Qodana - Code Inspection
+        continue-on-error: true
         uses: JetBrains/qodana-action@v2022.2.3
 
       # Prepare plugin archive content for creating artifact
